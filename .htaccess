@@ -1,0 +1,16 @@
+# جذر الدومين: وجّه للـ public/
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1) حالة الصفحة الرئيسية "/" (حتى لو هي مجلد)
+  RewriteRule ^$ public/ [L]
+
+  # 2) لو المطلوب مش ملف/مجلد حقيقي → وجّهه للـ public
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# (اختياري) إغلاق استعراض المجلدات
+Options -Indexes

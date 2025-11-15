@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://kayan-shop.com/baindex.php?sitemap.xml
+Sitemap: https://kayan-shop.com/sitemap.xml

@@ -1,0 +1,61 @@
+ALTER TABLE `products` ADD `weight` DOUBLE NOT NULL DEFAULT '0' AFTER `code`;
+
+ALTER TABLE `orders` ADD `order_shipping` VARCHAR(191) NULL DEFAULT NULL AFTER `third_party_delivery_tracking_id`;
+
+ALTER TABLE `shops` ADD `pickup_code` VARCHAR(191) NULL AFTER `banner`;
+
+INSERT INTO `business_settings` (`id`, `type`, `value`, `created_at`, `updated_at`) VALUES (NULL, 'pickup_location_code', '', NULL, NULL);
+
+ALTER TABLE `shipping_addresses`
+  DROP `city`,
+  DROP `country`;
+
+ALTER TABLE `shipping_addresses` ADD `country_id` INT NOT NULL AFTER `email`, ADD `state_id` INT NOT NULL AFTER `country_id`, ADD `city_id` INT NOT NULL AFTER `state_id`;
+ALTER TABLE `shipping_addresses`
+  DROP `state`;
+
+
+ALTER TABLE `shipping_methods` ADD `info` JSON NULL AFTER `status`;
+
+
+INSERT INTO `addon_settings` (`id`, `key_name`, `live_values`, `test_values`, `settings_type`, `mode`, `is_active`, `created_at`, `updated_at`, `additional_data`) VALUES ('070c766c-d777-11ed-96f4-0c7a158e4480', 'oto', '{\"gateway\":\"oto\",\"mode\":\"live\",\"status\":\"0\",\"refresh_token\":\"\"}', '{\"gateway\":\"oto\",\"mode\":\"live\",\"status\":\"0\",\"refresh_token\":\"\"}', 'shipping', 'live', '0', NULL, '2023-08-12 10:01:36', NULL);
+
+
+ALTER TABLE `cart_shippings` ADD `type` VARCHAR(191) NULL DEFAULT 'manual' AFTER `shipping_cost`, ADD `extra` JSON NULL AFTER `type`;
+
+
+ALTER TABLE `orders` ADD `shipping_company` JSON NULL AFTER `order_shipping`;
+
+INSERT INTO `shipping_methods` (`id`, `creator_id`, `creator_type`, `title`, `cost`, `duration`, `status`, `info`, `created_at`, `updated_at`) VALUES (NULL, '1', 'admin', 'oto', '0.00', '', '1', NULL, '2023-11-04 10:51:45', '2023-11-04 10:51:45');
+
+/************* 10 11 2023 ********
+ALTER TABLE `admins` ADD `pickup_code` VARCHAR(191) NULL AFTER `status`;
+
+
+/**** 11 11 ********/
+ALTER TABLE `orders` ADD `uuid` VARCHAR(191) NULL AFTER `customer_id`;
+
+/****** 12 11 *******/
+ALTER TABLE `business_settings` CHANGE `value` `value` LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL;
+ALTER TABLE `shops` ADD `country_id` INT NOT NULL AFTER `pickup_code`, ADD `state_id` INT NOT NULL AFTER `country_id`, ADD `city_id` INT NOT NULL AFTER `state_id`, ADD `commercial_num` VARCHAR(191) NULL AFTER `city_id`, ADD `tax_num` VARCHAR(191) NULL AFTER `commercial_num`, ADD `additional_num` SMALLINT UNSIGNED NULL AFTER `tax_num`, ADD `build_num` SMALLINT UNSIGNED NULL AFTER `additional_num`, ADD `zib` VARCHAR(191) NULL AFTER `build_num`, ADD `subdivision` VARCHAR(191) NULL AFTER `zib`;
+
+/**** 13 11 *****/
+ALTER TABLE `order_details` ADD `selling_price` DOUBLE NULL AFTER `discount`;
+ALTER TABLE `carts` ADD `selling_price` DOUBLE NULL AFTER `quantity`;
+
+/*** 20 11 ***
+ALTER TABLE `response_zatca` ADD `status_csr` TINYINT NULL DEFAULT NULL AFTER `seller_id`, ADD `response_csr` JSON NULL AFTER `status_csr`;
+
+
+/** 28 11 **
+ALTER TABLE `payment_requests` ADD `type_payment` VARCHAR(191) NULL AFTER `payment_platform`;
+
+
+/** 5 12 **
+INSERT INTO `addon_settings` (`id`, `key_name`, `live_values`, `test_values`, `settings_type`, `mode`, `is_active`, `created_at`, `updated_at`, `additional_data`) VALUES ('2767d142-w6c1-17ed-962c-0c7a158e4469', 'tamara', '{\"gateway\":\"tamara\",\"mode\":\"live\",\"status\":0,\"api_token\":\"\",\"notification_token\":\"\",\"public_key\":\"\"}', '{\"gateway\":\"tamara\",\"mode\":\"live\",\"status\":0,\"api_token\":\"\",\"notification_token\":\"\",\"public_key\":\"\"}', 'payment_config', 'test', '0', NULL, '2023-08-22 09:30:55', '{\"gateway_title\":\"Tamara\",\"gateway_image\":null}');
+
+/** 11 12 **
+ALTER TABLE `orders` ADD `status_oto` VARCHAR(191) NULL AFTER `shipping_company`;
+
+/** 31 jan24 ** /
+ALTER TABLE `orders` ADD `status_zatca` TINYINT NOT NULL DEFAULT '0' AFTER `status_oto`, ADD `invoice_hash` VARCHAR(191) NULL AFTER `status_zatca`, ADD `qr` VARCHAR(191) NULL AFTER `invoice_hash`;
